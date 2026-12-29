@@ -218,12 +218,15 @@ Same as `sheet.addRule(...)` but replaces a rule with the same name if found.
 ```javascript
 import jss from 'jss'
 
-const sheet = jss.createStyleSheet({})
-const rule = sheet.addRule({
-  padding: 20,
+const sheet = jss.createStyleSheet({}).attach()
+sheet.addRule('button', {
+  padding: '20px',
   background: 'blue'
 })
-document.body.innerHTML = `<button class="${rule.className}">Button</button>`
+const button = document.createElement('button')
+button.className = sheet.classes.button
+button.textContent = 'Button'
+document.body.appendChild(button)
 ```
 
 ## Delete a rule from an existing Style Sheet
